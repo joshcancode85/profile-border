@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Add a “Currently reading” frame to your profile photo. Runs entirely in your browser." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Currently Reading Frame</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Currently reading frame</h1>
+      <p>Add a “Currently reading” frame to your profile photo. Everything happens in your browser: your images never leave this device.</p>
+    </header>
+
+    <main class="layout">
+      <section class="editor" aria-label="Editor">
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="canvas" width="1024" height="1024" tabindex="0" role="img" aria-label="Avatar preview"></canvas>
+          <div class="drop-overlay" aria-hidden="true">Drop to use as your photo</div>
+        </div>
+        <p class="help">Drag to move your photo, scroll or pinch to zoom. With the canvas focused, arrow keys pan and + / − zoom. You can drop images onto the canvas.</p>
+        <label class="field">
+          <span class="field-label">Zoom <output id="zoom-value">1.0×</output></span>
+          <input type="range" id="zoom" min="1" max="3" step="0.01" value="1" />
+        </label>
+      </section>
+
+      <section class="controls" aria-label="Settings">
+        <div class="group">
+          <h2>Images</h2>
+          <div class="upload" id="photo-drop">
+            <input type="file" id="photo-input" class="visually-hidden" accept="image/*" />
+            <label for="photo-input" class="button">Upload photo</label>
+            <button type="button" class="button subtle" id="photo-remove" hidden>Remove</button>
+          </div>
+          <div class="upload" id="cover-drop">
+            <input type="file" id="cover-input" class="visually-hidden" accept="image/*" />
+            <label for="cover-input" class="button">Upload book cover</label>
+            <button type="button" class="button subtle" id="cover-remove" hidden>Remove</button>
+          </div>
+          <p class="hint">Save a cover image from your bookshop, library app or Goodreads and upload it here.</p>
+        </div>
+
+        <div class="group">
+          <h2>Text</h2>
+          <label class="field">
+            <span class="field-label">Band text</span>
+            <input type="text" id="text" maxlength="30" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span class="field-label">Book title (optional)</span>
+            <input type="text" id="title" maxlength="40" autocomplete="off" aria-describedby="title-hint" />
+          </label>
+          <p class="hint" id="title-hint">Too small to read next to messages, but clear once someone opens your profile.</p>
+        </div>
+
+        <fieldset class="group">
+          <legend>Band colour</legend>
+          <div class="swatches" id="band-swatches"></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Text colour</legend>
+          <div class="segmented" id="text-colour">
+            <label><input type="radio" name="text-colour" value="auto" /><span>Auto</span></label>
+            <label><input type="radio" name="text-colour" value="#ffffff" /><span>White</span></label>
+            <label><input type="radio" name="text-colour" value="#111418" /><span>Black</span></label>
+            <label class="custom-colour" title="Custom text colour">
+              <input type="color" id="text-colour-custom" aria-label="Custom text colour" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Book side</legend>
+          <div class="segmented">
+            <label><input type="radio" name="side" value="left" /><span>Left</span></label>
+            <label><input type="radio" name="side" value="right" /><span>Right</span></label>
+          </div>
+        </fieldset>
+
+        <label class="field group">
+          <span class="field-label">Book size <output id="book-size-value">24%</output></span>
+          <input type="range" id="book-size" min="16" max="32" step="1" />
+        </label>
+
+        <button type="button" class="button subtle" id="reset">Reset settings</button>
+      </section>
+
+      <section class="previews" aria-label="Slack previews">
+        <h2>How it looks in Slack</h2>
+        <div class="slack">
+          <div class="slack-message">
+            <canvas class="avatar avatar-small" data-size="36" aria-hidden="true"></canvas>
+            <div>
+              <div class="slack-meta"><strong>Your name</strong><span>10:42</span></div>
+              <p>Morning! Has anyone else read this one?</p>
+            </div>
+          </div>
+          <div class="slack-profile">
+            <canvas class="avatar avatar-large" data-size="260" aria-hidden="true"></canvas>
+            <strong>Your name</strong>
+            <span>Your job title</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="export" aria-label="Export">
+        <div class="export-buttons">
+          <button type="button" class="button primary" id="download">Download PNG</button>
+          <button type="button" class="button" id="copy">Copy image</button>
+        </div>
+        <p class="hint">In Slack: click your profile picture → Profile → Edit → Upload photo.</p>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
